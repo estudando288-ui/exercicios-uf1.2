@@ -3,7 +3,7 @@
 // Este ficheiro tem 6 erros. Corrijam um de cada vez e, ao lado de cada
 // correção, escrevam um comentário com a mensagem que a Console mostrava.
 // ==========================================================================
-
+/*
 const nomeLoja = "Mercearia da Tia Lena";
 let precoQuilo = 150;
 //let nome produto = "Arroz";
@@ -30,3 +30,6 @@ console.log(`3 quilos custam ${total} escudos.`);
 //let emPromocao = "false";
 let emPromocao = false;
 console.log(typeof emPromocao);
+*/
+console.log(10 + 3 * 2);
+console.log(2**4);
