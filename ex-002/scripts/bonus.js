@@ -2,7 +2,7 @@
 // Desafio Bónus: Ano Bissexto
 // ==========================================================================
 
-const ano = Number(prompt("Digita o ano para verificar: ");
+const ano = Number(prompt("Digita o ano para verificar: "));
 
 if (Number.isNaN(ano)) {
   console.log(" Digite ano válido.");

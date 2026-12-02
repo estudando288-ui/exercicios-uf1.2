@@ -2,7 +2,6 @@
 // Ficha 3 - O Mealheiro para o Carnaval
 // ==========================================================================
 
-// Pergunta até a resposta ser um número maior do que 0. Cancelar devolve 0.
 function pedirNumeroPositivo(pergunta) {
   let numero;
   let resposta;
@@ -11,7 +10,7 @@ function pedirNumeroPositivo(pergunta) {
     resposta = prompt(pergunta);
 
     if (resposta === null) {
-      return 0; // sem isto, Cancelar daria um ciclo infinito
+      return 0;
     }
 
     numero = resposta.trim() === "" ? NaN : Number(resposta);
@@ -20,7 +19,7 @@ function pedirNumeroPositivo(pergunta) {
   return numero;
 }
 
-// Quantos dias até chegar ao objetivo (a avó junta 500 de 7 em 7 dias)
+// Dias até chegar ao objetivo
 function diasParaPoupar(objetivo, porDia) {
   let total = 0;
   let dias = 0;
@@ -30,7 +29,7 @@ function diasParaPoupar(objetivo, porDia) {
     total += porDia;
 
     if (dias % 7 === 0) {
-      total += 500; // a avó
+      total += 500;
       console.log(`Semana ${dias / 7}: ${total} escudos`);
     }
   }

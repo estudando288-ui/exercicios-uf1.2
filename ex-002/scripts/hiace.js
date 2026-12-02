@@ -2,7 +2,6 @@
 // Ficha 2 - A Hiace para o Interior
 // ==========================================================================
 
-// Destino
 // variaveis e menu de opcção
 const opcaoDestino = Number(
   prompt("Qual o ser destino: \n1 Assomada, \n2 Tarrafal, \n3 Pedra Badejo, \n4 Cidade Velha"),

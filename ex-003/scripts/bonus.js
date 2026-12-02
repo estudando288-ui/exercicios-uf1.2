@@ -1,6 +1,6 @@
 // Bónus - Ficha 3: Adivinha o Número
 function jogar() {
-  const segredo = Math.floor(Math.random() * 100) + 1; // de 1 a 100
+  const segredo = Math.floor(Math.random() * 100) + 1;
   let tentativas = 0;
   let palpite;
 
@@ -16,7 +16,7 @@ function jogar() {
 
     if (Number.isNaN(palpite)) {
       console.log("Isso não é um número. Tenta outra vez.");
-      continue; // não conta como tentativa; volta à condição
+      continue;
     }
 
     tentativas++;
