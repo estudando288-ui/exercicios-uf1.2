@@ -33,11 +33,11 @@ switch (opcaoDestino) {
     console.log("Esse destino não existe.");
 }
 
-// se opºçao for valido peder idae, hora e se tem bagagem
+// se opºçao for valido peder idade, hora e se tem bagagem
 if (destino !== null) {
   const idade = Number(prompt("Idade do passageiro:"));
   const hora = Number(prompt("Hora da viagem (0 a 23):"));
-  const resposta = prompt("Leva bagagem grande? (s/n)");
+  const resposta = prompt("Tem bagagem grande? (s/n)");
   const bagagem = resposta === "s";
 
   if (Number.isNaN(idade) || idade < 0) {
@@ -53,10 +53,10 @@ if (destino !== null) {
 
     if (idade < 5) {
       total = 0;
-      tarifa = "grátis";
+      tarifa = "Grátis";
     } else if (idade < 12 || idade >= 65) {
       total = preco / 2;
-      tarifa = "metade do preço";
+      tarifa = "Metade do preço";
     }
 
     if (bagagem) {

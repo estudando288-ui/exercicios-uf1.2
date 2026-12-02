@@ -1,8 +1,7 @@
 // ==========================================================================
-// Ficha 3 - A Tabuada
+// A Tabuada
 // ==========================================================================
 
-// Pergunta até a resposta ser um inteiro de 1 a 10. Cancelar devolve 0.
 function pedirNumeroDe1a10() {
   let numero;
   let resposta;
@@ -11,7 +10,7 @@ function pedirNumeroDe1a10() {
     resposta = prompt("Que tabuada querem ver? (1 a 10)");
 
     if (resposta === null) {
-      return 0; // Cancelar: sai da função (e do ciclo)
+      return 0;
     }
 
     numero = resposta.trim() === "" ? NaN : Number(resposta);
@@ -39,7 +38,7 @@ function mostrarResultadosPares(numero) {
   for (let i = 1; i <= 10; i++) {
     const resultado = numero * i;
     if (resultado % 2 !== 0) {
-      continue; // salta os ímpares
+      continue;
     }
     console.log(resultado);
   }

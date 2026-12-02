@@ -5,25 +5,25 @@
 // ==========================================================================
 
 const nomeLoja = "Mercearia da Tia Lena";
-//let nome produto = "Arroz";  Erro 1: SyntaxError
+//let nome produto = "Arroz";
 let nomeProduto = "Arroz";
 let precoQuilo = 150;
-//let 2quilos = precoQuilo * 2;  Erro 2: SyntaxError
+//let 2quilos = precoQuilo * 2;
 let quilos = precoQuilo * 2;
 
-//console.log(`${nomeLoja}: ${nomeProduto} a ${PrecoQuilo} escudos o quilo.`);  Erro 3: SyntaxError
+//console.log(`${nomeLoja}: ${nomeProduto} a ${PrecoQuilo} escudos o quilo.`);
 console.log(`${nomeLoja}: ${nomeProduto} a ${precoQuilo} escudos o quilo.`);
 
-//const stock = 40;  Erro 4: SyntaxError
+//const stock = 40; mudar para let
 let stock = 40;
 stock = stock - 5;
 console.log(`Ficaram ${stock} sacos de arroz.`);
 
-//let quantidade = "3";  Erro 5: SyntaxError
-let quantidade = 3;
-let total = precoQuilo + quantidade;
+let quantidade = "3";
+//let total = precoQuilo + quantidade; mudar soma para multiplicação
+let total = precoQuilo * quantidade;
 console.log(`3 quilos custam ${total} escudos.`);
 
-//let emPromocao = "false";  Erro 6: SyntaxError
+//let emPromocao = "false";
 let emPromocao = false;
 console.log(typeof emPromocao);
