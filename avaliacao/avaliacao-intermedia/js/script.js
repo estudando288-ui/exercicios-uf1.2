@@ -49,9 +49,9 @@ const mensagem = document.querySelector("#mensagem");
 const listaInscricoes = document.querySelector("#lista-inscricoes");
 const semInscricoes = document.querySelector("#sem-inscricoes");
 
-// Array inscrições
+// Variavel par aguardar lista de inscrições
 const inscricoes = [];
-let proximoId = 1;
+let novoId = 1;
 
 // --------------------------------------------------------------------------
 // --------------------------------------------------------------------------
@@ -75,15 +75,14 @@ function validarEmail(valor) {
     return "O email é obrigatório.";
   }
   const arroba = valor.indexOf("@");
-  // O ponto tem de vir depois do @
   const ponto = valor.indexOf(".", arroba + 1);
 
   if (
     valor.includes(" ") ||
-    arroba < 1 || // pelo menos 1 carácter antes do @
-    ponto === -1 || // tem de haver um ponto depois do @
-    ponto < arroba + 2 || // pelo menos 1 carácter entre o @ e o ponto
-    ponto === valor.length - 1 // pelo menos 1 carácter depois do ponto
+    arroba < 1 ||
+    ponto === -1 ||
+    ponto < arroba + 2 ||
+    ponto === valor.length - 1
   ) {
     return "Escrevam um e-mail como exemplo@exemplos.cv.";
   }
@@ -205,7 +204,7 @@ function temErro(campo) {
   return campo.getAttribute("aria-invalid") === "true";
 }
 
-// Valida todos os campos e põe o foco no primeiro errado
+// Valida todos os campos coloca foco no primeiro errado
 function validarFormulario() {
   let primeiroErrado = null;
 
@@ -226,7 +225,7 @@ function validarFormulario() {
 // --------------------------------------------------------------------------
 // --------------------------------------------------------------------------
 
-// Devolve o total em escudos, ou null se os números não forem válidos
+// total em escudos, ou null se os números não forem válidos
 function calcularTotal() {
   const adultosCertos = validarAdulto(adultos.value) === "";
   const criancasCertas = validarCriancas(criancas.value, adultos.value) === "";
@@ -308,7 +307,7 @@ function removerInscricao(id) {
 
 function criarInscricao() {
   return {
-    id: proximoId++,
+    id: novoId++,
     nome: nome.value.trim(),
     email: email.value,
     telefone: telefone.value,
@@ -325,7 +324,7 @@ function criarInscricao() {
 // --------------------------------------------------------------------------
 
 form.addEventListener("submit", (evento) => {
-  // O formulário nunca é enviado: é o nosso código que decide o que fazer
+  //
   evento.preventDefault();
   mensagem.textContent = "";
 
@@ -345,12 +344,12 @@ form.addEventListener("submit", (evento) => {
 });
 
 for (const item of campos) {
-  // Ao sair do campo: validar e mostrar o erro
+  // Ao sair do campo validar e mostrar o erro
   item.campo.addEventListener("blur", () => {
     mostrarErro(item.campo, item.paragrafo, item.validar);
   });
 
-  // Enquanto escrevem: só revalida se o campo já tem erro
+  // Enquanto escreve só revalida se o campo já tem erro
   item.campo.addEventListener("input", () => {
     if (temErro(item.campo)) {
       mostrarErro(item.campo, item.paragrafo, item.validar);
@@ -358,8 +357,7 @@ for (const item of campos) {
   });
 }
 
-// Adultos e crianças dependem um do outro (limite de 10 pessoas):
-// se mudam os adultos, o erro das crianças pode aparecer ou desaparecer
+//
 adultos.addEventListener("input", () => {
   if (temErro(criancas)) {
     mostrarErro(criancas, erroCriancas, (valor) =>
@@ -368,14 +366,14 @@ adultos.addEventListener("input", () => {
   }
 });
 
-// O preço atualiza-se sempre que mudam os adultos ou as crianças
+// O preço atualiza automaticamente
 adultos.addEventListener("input", atualizarTotal);
 criancas.addEventListener("input", atualizarTotal);
 
 // O contador atualiza-se enquanto escrevem os comentários
 comentarios.addEventListener("input", atualizarContador);
 
-// Estado inicial da página
+// Estado inicial
 atualizarTotal();
 atualizarContador();
 desenharLista();
