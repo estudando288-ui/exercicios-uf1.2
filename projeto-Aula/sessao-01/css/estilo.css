@@ -1,0 +1,231 @@
+/* ==========================================================================
+   Café Morabeza: estilos (já prontos; hoje só escrevemos JavaScript)
+   ========================================================================== */
+
+:root {
+  --cor-fundo: #f6efe6;
+  --cor-cartao: #ffffff;
+  --cor-texto: #2b1d14;
+  --cor-suave: #6f5a4b;
+  --cor-cafe: #6b3e1f;
+  --cor-borda: #e4d6c5;
+  --cor-aberto: #166534;
+  --cor-fechado: #9f1239;
+  --cor-aviso: #92400e;
+  --cor-aviso-fundo: #fef3c7;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* O atributo hidden esconde sempre, mesmo que outra regra mude o display */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  line-height: 1.5;
+  color: var(--cor-texto);
+  background-color: var(--cor-fundo);
+}
+
+/* --------------------------------------------------------------------------
+   Topo, conteúdo e rodapé
+   -------------------------------------------------------------------------- */
+
+.topo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+  color: #ffffff;
+  background-color: var(--cor-cafe);
+}
+
+.topo h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.slogan {
+  margin: 0;
+  opacity: 0.9;
+}
+
+.selo {
+  margin-left: auto;
+}
+
+.conteudo {
+  display: grid;
+  gap: 20px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.rodape {
+  padding: 16px;
+  text-align: center;
+  color: var(--cor-suave);
+  font-size: 0.9rem;
+}
+
+/* --------------------------------------------------------------------------
+   Estado (aberto / fechado)
+   -------------------------------------------------------------------------- */
+
+.estado {
+  margin: 0;
+  padding: 12px 16px;
+  border-left: 6px solid var(--cor-borda);
+  border-radius: 8px;
+  background-color: var(--cor-cartao);
+  font-weight: 600;
+}
+
+.estado.aberto {
+  border-left-color: var(--cor-aberto);
+  color: var(--cor-aberto);
+}
+
+.estado.fechado {
+  border-left-color: var(--cor-fechado);
+  color: var(--cor-fechado);
+}
+
+/* --------------------------------------------------------------------------
+   Cartões, menu e talão
+   -------------------------------------------------------------------------- */
+
+.cartao {
+  padding: 16px 20px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 12px;
+  background-color: var(--cor-cartao);
+}
+
+.cartao h2 {
+  margin-top: 0;
+  color: var(--cor-cafe);
+}
+
+.menu,
+.talao {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.produto {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--cor-borda);
+}
+
+.produto:last-child {
+  border-bottom: none;
+}
+
+.preco {
+  margin-left: auto;
+  font-weight: 700;
+  color: var(--cor-cafe);
+}
+
+.esgotado {
+  color: var(--cor-suave);
+}
+
+.esgotado .preco {
+  text-decoration: line-through;
+  color: var(--cor-suave);
+}
+
+.etiqueta {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: var(--cor-fechado);
+}
+
+.destaque {
+  background-color: var(--cor-aviso-fundo);
+}
+
+.aviso {
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: var(--cor-aviso);
+  background-color: var(--cor-aviso-fundo);
+  font-weight: 600;
+}
+
+.sem-pedido {
+  color: var(--cor-suave);
+  font-style: italic;
+}
+
+.talao li {
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--cor-borda);
+  font-family: ui-monospace, "Cascadia Code", Menlo, monospace;
+}
+
+.total {
+  margin-bottom: 0;
+  font-size: 1.2rem;
+  text-align: right;
+}
+
+/* --------------------------------------------------------------------------
+   Botões do talão (+ e ×)
+   -------------------------------------------------------------------------- */
+
+.talao li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.talao li span {
+  margin-right: auto;
+}
+
+.botao {
+  cursor: pointer;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  color: var(--cor-cafe);
+  background-color: var(--cor-cartao);
+  font-weight: 700;
+}
+
+.botao:hover {
+  background-color: var(--cor-fundo);
+}
+
+.botao:focus-visible {
+  outline: 3px solid var(--cor-cafe);
+  outline-offset: 2px;
+}
+
+.botao-pequeno {
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 8px;
+}

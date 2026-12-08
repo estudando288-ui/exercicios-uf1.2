@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aula 5 - Manipulação do DOM</title>
+    <link rel="stylesheet" href="css/estilo.css" />
+  </head>
+  <body>
+    <header class="topo">
+      <img
+        src="imagens/logo.svg"
+        alt="Logótipo do Café Morabeza"
+        width="64"
+        height="64"
+      />
+      <div>
+        <h1 id="titulo">Café</h1>
+        <p id="slogan" class="slogan">O café do bairro</p>
+      </div>
+      <img
+        id="selo"
+        class="selo"
+        src="imagens/aberto.svg"
+        alt="Aberto"
+        width="120"
+        height="40"
+        hidden
+      />
+    </header>
+
+    <main class="conteudo">
+      <p id="estado" class="estado">A ver se estamos abertos...</p>
+
+      <section class="cartao" aria-labelledby="titulo-menu">
+        <h2 id="titulo-menu">O Menu de Hoje</h2>
+        <p id="aviso" class="aviso" hidden></p>
+        <ul id="lista-menu" class="menu"></ul>
+      </section>
+
+      <section class="cartao" aria-labelledby="titulo-talao">
+        <h2 id="titulo-talao">Talão da Mesa <span id="numero-mesa">?</span></h2>
+        <p id="sem-pedido" class="sem-pedido">Ainda não há nada no pedido.</p>
+        <ul id="lista-talao" class="talao"></ul>
+        <p class="total">Total: <strong id="total">0</strong> escudos</p>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <p>Café Morabeza, Praia (um café inventado, para a aula)</p>
+    </footer>
+
+    <script src="script/menu.js"></script>
+  </body>
+</html>

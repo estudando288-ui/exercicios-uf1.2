@@ -1,0 +1,123 @@
+<!doctype html>
+<!-- AULA 1/5: o HTML é a ESTRUTURA. O JavaScript procura os elementos pelo id. -->
+<html lang="pt-PT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Café Morabeza</title>
+    <link rel="stylesheet" href="css/estilo.css" />
+  </head>
+  <body>
+    <header class="topo">
+      <img src="imagens/logo.svg" alt="Logótipo do Café Morabeza" width="64" height="64" />
+      <div>
+        <h1 id="titulo">Café</h1> <!-- o JS muda este texto (aula 5) -->
+        <p id="slogan" class="slogan">O café do bairro</p>
+      </div>
+      <!-- Começa escondido (hidden); o JS mostra "Aberto" ou "Fechado" -->
+      <img id="selo" class="selo" src="imagens/aberto.svg" alt="Aberto" width="120" height="40" hidden />
+    </header>
+
+    <main class="conteudo">
+      <p id="estado" class="estado">A ver se estamos abertos...</p>
+
+      <!-- CARTÃO 1: o menu (aulas 4, 5 e 6) -->
+      <section class="cartao" aria-labelledby="titulo-menu">
+        <h2 id="titulo-menu">O Menu de Hoje</h2>
+        <div class="pesquisa">
+          <label for="pesquisa">Procurar no menu</label>
+          <input id="pesquisa" type="search" placeholder="Ex.: pudim" autocomplete="off" />
+        </div>
+        <p id="ajuda" class="ajuda">Dica: carreguem nas teclas 1 a 5 para pedir sem rato.</p>
+        <p id="aviso" class="aviso" hidden></p>
+        <p id="sem-resultados" class="sem-pedido" hidden></p>
+        <ul id="lista-menu" class="menu"></ul> <!-- vazia: o JS enche-a -->
+      </section>
+
+      <!-- CARTÃO 2: o talão (aulas 4, 5 e 6) -->
+      <section class="cartao" aria-labelledby="titulo-talao">
+        <h2 id="titulo-talao">Talão da Mesa <span id="numero-mesa">?</span></h2>
+        <p id="sem-pedido" class="sem-pedido">Ainda não há nada no pedido.</p>
+        <ul id="lista-talao" class="talao"></ul>
+        <div class="fecho">
+          <button id="limpar" class="botao botao-secundario" type="button">Limpar o pedido</button>
+          <p class="total">Total: <strong id="total">0</strong> escudos</p>
+        </div>
+      </section>
+
+      <!-- CARTÃO 3: o formulário (aula 7). novalidate = a validação é nossa, em JS -->
+      <section class="cartao" aria-labelledby="titulo-reserva">
+        <h2 id="titulo-reserva">Reservar uma Mesa</h2>
+        <form id="reserva" class="formulario" novalidate>
+          <!-- label for="x" liga o texto ao campo id="x"; aria-describedby liga o campo ao erro -->
+          <div class="campo">
+            <label for="nome">Nome *</label>
+            <input type="text" id="nome" name="nome" autocomplete="name" aria-describedby="erro-nome" />
+            <p class="erro" id="erro-nome"></p>
+          </div>
+          <div class="campo">
+            <label for="telefone">Telefone (7 algarismos) *</label>
+            <input type="tel" id="telefone" name="telefone" autocomplete="tel" aria-describedby="erro-telefone" />
+            <p class="erro" id="erro-telefone"></p>
+          </div>
+          <div class="campo">
+            <label for="email">E-mail (opcional)</label>
+            <input type="email" id="email" name="email" autocomplete="email" aria-describedby="erro-email" />
+            <p class="erro" id="erro-email"></p>
+          </div>
+          <div class="campo">
+            <label for="data">Dia *</label>
+            <input type="date" id="data" name="data" aria-describedby="erro-data" />
+            <p class="erro" id="erro-data"></p>
+          </div>
+          <div class="campo">
+            <label for="hora">Hora *</label>
+            <select id="hora" name="hora" aria-describedby="erro-hora">
+              <option value="">Escolham</option>
+              <option value="08:00">08:00 (pequeno-almoço)</option>
+              <option value="10:30">10:30 (lanche da manhã)</option>
+              <option value="12:30">12:30 (almoço)</option>
+              <option value="16:00">16:00 (lanche)</option>
+              <option value="19:00">19:00 (jantar)</option>
+            </select>
+            <p class="erro" id="erro-hora"></p>
+          </div>
+          <div class="campo">
+            <label for="pessoas">Pessoas (1 a 8) *</label>
+            <input type="number" id="pessoas" name="pessoas" value="2" min="1" max="8" aria-describedby="erro-pessoas" />
+            <p class="erro" id="erro-pessoas"></p>
+            <p class="ajuda">Sinal a pagar: <strong id="sinal">0</strong> escudos (grupos de 5 ou mais)</p>
+          </div>
+          <div class="campo">
+            <label for="observacoes">Observações</label>
+            <textarea id="observacoes" name="observacoes" rows="3" maxlength="150"></textarea>
+            <p class="ajuda" id="contador">0/150 caracteres</p>
+          </div>
+          <div class="campo">
+            <div class="opcao">
+              <input type="checkbox" id="aceito" name="aceito" aria-describedby="erro-aceito" />
+              <label for="aceito">Sei que a mesa só espera 15 minutos *</label>
+            </div>
+            <p class="erro" id="erro-aceito"></p>
+          </div>
+          <button type="submit" class="botao">Reservar</button>
+        </form>
+        <!-- role="status": o leitor de ecrã lê em voz alta o que aqui aparecer -->
+        <p id="mensagem" class="mensagem" role="status"></p>
+      </section>
+
+      <!-- CARTÃO 4: a lista de reservas (aula 7) -->
+      <section class="cartao" aria-labelledby="titulo-reservas">
+        <h2 id="titulo-reservas">As Reservas</h2>
+        <p id="sem-reservas" class="sem-pedido">Ainda não há reservas.</p>
+        <ul id="lista-reservas" class="reservas"></ul>
+      </section>
+    </main>
+
+    <footer class="rodape"><p>Café Morabeza, Praia (um café inventado, para a aula)</p></footer>
+
+    <!-- AULA 1/5: scripts no fim do body (os elementos já existem) e pela ordem certa -->
+    <script src="scripts/script.js"></script>
+    <script src="scripts/reservas.js"></script>
+  </body>
+</html>

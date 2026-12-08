@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu de Exercícios JavaScript</title>
+  <style>
+    :root {
+      --fundo: #0b0716;
+      --cartao: #151025;
+      --texto: #f2f0ff;
+      --suave: #aaa3c4;
+      --neon: #00e5ff;
+      --roxo: #b026ff;
+      --borda: #33264b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 28px;
+      font-family: system-ui, sans-serif;
+      color: var(--texto); background: var(--fundo);
+    }
+    .container { max-width: 1000px; margin: auto; }
+    header { margin-bottom: 24px; }
+    h1 { margin-bottom: 8px; }
+    header p, .ajuda { color: var(--suave); }
+    .layout { display: grid; grid-template-columns: 240px 1fr; gap: 20px; }
+    nav, main {
+      background: var(--cartao); border: 1px solid var(--borda);
+      border-radius: 14px; padding: 18px;
+    }
+    nav { display: flex; flex-direction: column; gap: 9px; }
+    nav button, .limpar {
+      width: 100%; padding: 12px; border-radius: 9px;
+      border: 1px solid var(--borda); background: #211735;
+      color: var(--texto); text-align: left; cursor: pointer;
+      font: inherit;
+    }
+    nav button:hover, nav button.ativo {
+      border-color: var(--neon); color: var(--neon);
+      background: #10232d;
+    }
+    main h2 { margin-top: 0; color: var(--neon); }
+    pre {
+      white-space: pre-wrap; overflow-wrap: anywhere;
+      background: #090612; border: 1px solid var(--borda);
+      border-radius: 10px; padding: 16px; min-height: 260px;
+      color: #d9faff; line-height: 1.65;
+    }
+    .limpar { text-align: center; margin-top: 12px; }
+    .nota { color: var(--suave); font-size: .9rem; }
+    @media (max-width: 700px) {
+      body { padding: 16px; }
+      .layout { grid-template-columns: 1fr; }
+      nav { display: grid; grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Estudando JavaScript</h1>
+      <p>Escolhe um tema no menu para executar os exemplos e ver os resultados.</p>
+    </header>
+
+    <div class="layout">
+      <nav aria-label="Menu de exercícios">
+        <button class="ativo" data-exercicio="variaveis">01 — Variáveis</button>
+        <button data-exercicio="tipos">02 — Tipos de dados</button>
+        <button data-exercicio="operadores">03 — Operadores</button>
+        <button data-exercicio="logicos">04 — Operadores lógicos</button>
+        <button data-exercicio="condicoes">05 — if / else</button>
+        <button data-exercicio="switch">06 — switch</button>
+        <button data-exercicio="for">07 — Ciclo for</button>
+        <button data-exercicio="while">08 — while / do-while</button>
+      </nav>
+
+      <main>
+        <h2 id="titulo">01 — Variáveis</h2>
+        <p id="descricao" class="ajuda">Exemplos de declaração e utilização de variáveis.</p>
+        <pre id="resultado" aria-live="polite"></pre>
+        <button class="limpar" id="limpar">Limpar resultado</button>
+        <p class="nota">Nota: os resultados aparecem aqui. Também podes abrir as ferramentas do programador (F12) e consultar a consola.</p>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const resultado = document.querySelector("#resultado");
+    const titulo = document.querySelector("#titulo");
+    const descricao = document.querySelector("#descricao");
+    const botoes = document.querySelectorAll("[data-exercicio]");
+
+    // Esta função escreve os resultados no painel da página.
+    function mostrar(...valores) {
+      resultado.textContent += valores.join(" ") + "\\n";
+    }
+
+    // 01 — Variáveis: let permite reatribuir; const não permite.
+    function exercicioVariaveis() {
+      let nome = "John Due";
+      const idade = 20;
+      const cidade = "Praia";
+      let estudante = true;
+      let altura = 1.75;
+      let nota;
+
+      mostrar("Nome:", nome);
+      mostrar("Idade:", idade);
+      mostrar("Cidade:", cidade);
+      mostrar("É estudante?", estudante);
+      mostrar("Altura:", altura);
+      mostrar("Nota:", nota);
+
+      nome = "Keven";
+      mostrar("Nome atualizado:", nome);
+
+      // Exemplo de cálculo com quantidade.
+      const precoCafe = 120;
+      const quantidade = 3;
+      mostrar("Total do café:", precoCafe * quantidade, "escudos");
+    }
+
+    // 02 — Tipos de dados e conversões.
+    function exercicioTipos() {
+      const nome = "Keven";
+      const idade = 20;
+      const estudante = true;
+      let nota;
+
+      mostrar("typeof nome:", typeof nome);
+      mostrar("typeof idade:", typeof idade);
+      mostrar("typeof estudante:", typeof estudante);
+      mostrar("typeof nota:", typeof nota);
+      mostrar('parseInt("12 anos"):', parseInt("12 anos"));
+      mostrar('Number("12 anos"):', Number("12 anos"));
+      mostrar('parseFloat("12.75 euros"):', parseFloat("12.75 euros"));
+      mostrar('Number("12.75"):', Number("12.75"));
+    }
+
+    // 03 — Operadores aritméticos, comparação e igualdade.
+    function exercicioOperadores() {
+      mostrar("10 + 3 * 2 =", 10 + 3 * 2);
+      mostrar("(10 + 3) * 2 =", (10 + 3) * 2);
+      mostrar("17 % 3 =", 17 % 3, "(resto da divisão)");
+      mostrar("20 % 2 =", 20 % 2);
+      mostrar("2 ** 4 =", 2 ** 4, "(potência)");
+      mostrar('"7" + 3 =', "7" + 3, "(concatenação)");
+      mostrar('"7" * 3 =', "7" * 3, "(conversão para número)");
+      mostrar('"5" == 5:', "5" == 5);
+      mostrar('"5" === 5:', "5" === 5);
+    }
+
+    // 04 — Operadores lógicos: && (E), || (OU), ! (NÃO).
+    function exercicioLogicos() {
+      const idade = 18;
+      const genero = "m";
+
+      mostrar("idade >= 18 && genero === 'm':", idade >= 18 && genero === "m");
+      mostrar("5 > 3 && 2 > 4:", 5 > 3 && 2 > 4);
+      mostrar("5 > 3 || 2 > 4:", 5 > 3 || 2 > 4);
+      mostrar("!(5 > 3):", !(5 > 3));
+    }
+
+    // 05 — Decisões com if, else if e else.
+    function exercicioCondicoes() {
+      const idade = 17;
+
+      if (idade >= 18) {
+        mostrar("És maior de idade.");
+      } else if (idade >= 16) {
+        mostrar("És adolescente.");
+      } else {
+        mostrar("Ainda és menor de 16 anos.");
+      }
+
+      const acompanhado = true;
+      if (idade >= 18) {
+        mostrar("Entrada permitida.");
+      } else if (acompanhado) {
+        mostrar("Está acompanhado por um responsável.");
+      } else {
+        mostrar("Precisa de um responsável.");
+      }
+    }
+
+    // 06 — switch: escolhe um bloco conforme o valor.
+    function exercicioSwitch() {
+      const nacionalidade = "cv";
+
+      switch (nacionalidade) {
+        case "cv":
+          mostrar("És de Cabo Verde.");
+          break;
+        case "sen":
+          mostrar("És do Senegal.");
+          break;
+        case "gnb":
+          mostrar("És da Guiné-Bissau.");
+          break;
+        case "moc":
+          mostrar("És de Moçambique.");
+          break;
+        case "ang":
+          mostrar("És de Angola.");
+          break;
+        case "bf":
+          mostrar("És do Burkina Faso.");
+          break;
+        default:
+          mostrar("És de outro país.");
+      }
+    }
+
+    // 07 — for: repetição com início, condição e atualização.
+    function exercicioFor() {
+      for (let i = 0; i <= 5; i++) {
+        mostrar("Iteração:", i);
+      }
+
+      mostrar("\\nPreço do café:");
+      const precoCafe = 120;
+      for (let quantidade = 1; quantidade <= 5; quantidade++) {
+        mostrar(`${quantidade} café(s): ${quantidade * precoCafe} escudos`);
+      }
+
+      mostrar("\\nContagem decrescente:");
+      for (let segundos = 3; segundos >= 1; segundos--) {
+        mostrar(segundos);
+      }
+      mostrar("O café está aberto!");
+
+      mostrar("\\nContador de 10 até 0:");
+      for (let contador = 10; contador >= 0; contador--) {
+        mostrar(contador);
+      }
+
+      mostrar("\\n++i e i++ no for:");
+      mostrar("Ambos podem ser usados na atualização do for.");
+    }
+
+    // 08 — while verifica antes; do-while executa pelo menos uma vez.
+    function exercicioWhile() {
+      let idade = 15;
+
+      mostrar("Com while:");
+      while (idade < 18) {
+        mostrar("Ainda não és maior de idade. Idade:", idade);
+        idade++;
+      }
+      mostrar("Idade final:", idade);
+
+      let tentativas = 0;
+      mostrar("\\nCom do-while:");
+      do {
+        mostrar("Este bloco executa pelo menos uma vez.");
+        tentativas++;
+      } while (tentativas < 1);
+    }
+
+    const exercicios = {
+      variaveis: {
+        titulo: "01 — Variáveis",
+        descricao: "Declaração com let e const, alteração de valores e cálculo simples.",
+        executar: exercicioVariaveis
+      },
+      tipos: {
+        titulo: "02 — Tipos de dados",
+        descricao: "string, number, boolean, undefined, typeof e conversões.",
+        executar: exercicioTipos
+      },
+      operadores: {
+        titulo: "03 — Operadores",
+        descricao: "Operadores aritméticos, precedência, comparação e igualdade.",
+        executar: exercicioOperadores
+      },
+      logicos: {
+        titulo: "04 — Operadores lógicos",
+        descricao: "AND (&&), OR (||) e NOT (!).",
+        executar: exercicioLogicos
+      },
+      condicoes: {
+        titulo: "05 — if / else",
+        descricao: "Executar blocos diferentes conforme uma condição.",
+        executar: exercicioCondicoes
+      },
+      switch: {
+        titulo: "06 — switch",
+        descricao: "Selecionar uma opção com base no valor de uma variável.",
+        executar: exercicioSwitch
+      },
+      for: {
+        titulo: "07 — Ciclo for",
+        descricao: "Repetições, contadores, incremento e decremento.",
+        executar: exercicioFor
+      },
+      while: {
+        titulo: "08 — while / do-while",
+        descricao: "Repetir enquanto uma condição for verdadeira.",
+        executar: exercicioWhile
+      }
+    };
+
+    function selecionarExercicio(chave) {
+      const exercicio = exercicios[chave];
+      resultado.textContent = "";
+      titulo.textContent = exercicio.titulo;
+      descricao.textContent = exercicio.descricao;
+      exercicio.executar();
+
+      botoes.forEach(botao => {
+        botao.classList.toggle("ativo", botao.dataset.exercicio === chave);
+      });
+    }
+
+    botoes.forEach(botao => {
+      botao.addEventListener("click", () => {
+        selecionarExercicio(botao.dataset.exercicio);
+      });
+    });
+
+    document.querySelector("#limpar").addEventListener("click", () => {
+      resultado.textContent = "";
+    });
+
+    // Apresenta o primeiro tema quando a página abre.
+    selecionarExercicio("variaveis");
+  </script>
+</body>
+</html>
