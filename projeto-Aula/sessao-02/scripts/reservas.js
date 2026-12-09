@@ -29,7 +29,15 @@ const listaReservas = document.querySelector("#lista-reservas");
 const semReservas = document.querySelector("#sem-reservas");
 
 // Os campos com regras, pela ordem do formulário (o foco vai para o 1.º errado)
-const camposValidados = [campoNome, campoTelefone, campoEmail, campoData, campoHora, campoPessoas, campoAceito];
+const camposValidados = [
+  campoNome,
+  campoTelefone,
+  campoEmail,
+  campoData,
+  campoHora,
+  campoPessoas,
+  campoAceito,
+];
 
 const reservas = []; // array de objetos: as reservas feitas
 
@@ -44,7 +52,8 @@ function hojeEmTexto() {
 }
 
 function validarNome(valor) {
-  if (valor.trim().length < 3) { // trim() tira os espaços; length conta as letras
+  if (valor.trim().length < 3) {
+    // trim() tira os espaços; length conta as letras
     return "Escrevam o nome (pelo menos 3 letras).";
   }
   return "";
@@ -55,8 +64,10 @@ function validarTelefone(valor) {
   if (telefone.length !== 7) {
     return "O telefone tem de ter 7 algarismos.";
   }
-  for (const caracter of telefone) { // os textos também são listas (aula 4)
-    if (caracter < "0" || caracter > "9") { // || = ou (aula 2)
+  for (const caracter of telefone) {
+    // os textos também são listas (aula 4)
+    if (caracter < "0" || caracter > "9") {
+      // || = ou (aula 2)
       return "O telefone só pode ter algarismos.";
     }
   }
@@ -88,7 +99,8 @@ function validarData(valor) {
 }
 
 function validarHora(valor) {
-  if (valor === "") { // a 1.ª opção do <select> tem value=""
+  if (valor === "") {
+    // a 1.ª opção do <select> tem value=""
     return "Escolham a hora.";
   }
   return "";
@@ -117,14 +129,22 @@ function validarAceito(marcado) {
 // switch (aula 2): escolhe a regra certa pelo id do campo
 function erroDoCampo(campo) {
   switch (campo.id) {
-    case "nome": return validarNome(campo.value);
-    case "telefone": return validarTelefone(campo.value);
-    case "email": return validarEmail(campo.value);
-    case "data": return validarData(campo.value);
-    case "hora": return validarHora(campo.value);
-    case "pessoas": return validarPessoas(campo.value);
-    case "aceito": return validarAceito(campo.checked);
-    default: return "";
+    case "nome":
+      return validarNome(campo.value);
+    case "telefone":
+      return validarTelefone(campo.value);
+    case "email":
+      return validarEmail(campo.value);
+    case "data":
+      return validarData(campo.value);
+    case "hora":
+      return validarHora(campo.value);
+    case "pessoas":
+      return validarPessoas(campo.value);
+    case "aceito":
+      return validarAceito(campo.checked);
+    default:
+      return "";
   }
 }
 
@@ -185,7 +205,7 @@ function atualizarContador() {
 // --------------------------------------------------------------------------
 // 5. Guardar e mostrar as reservas
 // --------------------------------------------------------------------------
-// slice (aula 4): "2026-12-05" passa a "05/12/2026"
+// slice (aula 4): "2026-12-09" passa a "09/12/2026"
 function formatarData(texto) {
   return `${texto.slice(8, 10)}/${texto.slice(5, 7)}/${texto.slice(0, 4)}`;
 }
@@ -196,9 +216,8 @@ function criarItemReserva(reserva) {
   const palavraPessoas = reserva.pessoas === 1 ? "pessoa" : "pessoas";
   const texto = document.createElement("span");
   texto.className = "reserva-texto";
-  // O que o utilizador escreveu entra SEMPRE por textContent: nunca innerHTML
-  // (senão alguém podia escrever HTML/JavaScript no nome e estragar a página)
-  texto.textContent = `${formatarData(reserva.data)}, ${reserva.hora}: ${reserva.nome} (${reserva.pessoas} ${palavraPessoas})`;
+
+  texto.textContent = `${formatarData(reserva.data)} - ${reserva.hora}: ${reserva.nome} (${reserva.pessoas} ${palavraPessoas})`;
 
   if (reserva.observacoes !== "") {
     const notas = document.createElement("small");
@@ -229,7 +248,8 @@ function desenharReservas() {
 
 function guardarReserva() {
   const pessoas = Number(campoPessoas.value);
-  const reserva = { // um objeto com todos os dados da reserva
+  const reserva = {
+    // um objeto com todos os dados da reserva
     nome: campoNome.value.trim(),
     telefone: campoTelefone.value.trim(),
     email: campoEmail.value.trim(),
