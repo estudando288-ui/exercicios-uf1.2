@@ -31,7 +31,7 @@ const listaInscritos = document.querySelector("#lista-inscritos");
 const semInscritos = document.querySelector("#sem-inscritos");
 
 //array camposValidados
-const camposValidados = [];
+const camposValidados = [nome, email, idade, percurso, telefone, regulamento];
 
 //Validar nome
 function validarNome(valor) {
@@ -165,5 +165,19 @@ function validarCampo(campo) {
 
 //Escuta de evento
 form.addEventListener("submit", (evento) => {
-  evento.preventDefault()
+  evento.preventDefault();
+  mensagem.textContent = "";
+
+  let primeiroErro = null;
+
+  for (const campo of camposValidados) {
+    const certo = validarCampo(campo);
+    if (!certo && primeiroErro === null) {
+      primeiroErro = campo;
+    }
+  }
+
+  if (primeiroErro !== null) {
+    primeiroErro.focus();
+  }
 });

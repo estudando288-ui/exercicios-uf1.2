@@ -320,3 +320,30 @@ document.addEventListener("keydown", function (evento) {
 // 9. Eventos: a pesquisa (AULA 6) - "input" dispara a cada letra escrita
 // --------------------------------------------------------------------------
 pesquisa.addEventListener("input", desenharMenu);
+
+/////////////////////////////////////////////
+
+const dados = fetch("../dados/menu.json").then(
+  (resposta) => {
+    if (resposta.ok) {
+      return resposta.json()
+    }
+  }
+)
+
+console.log({dados})
+
+const dados = fetch("./dados/menu.json")
+  .then((resposta) => {
+    if (!resposta.ok) {
+      throw new Error("Erro ao carregar o ficheiro JSON");
+    }
+
+    return resposta.json();
+  })
+  .then((dados) => {
+    console.log(dados);
+  })
+  .catch((erro) => {
+    console.error(erro);
+  });
