@@ -4,28 +4,34 @@
     "atualizadoEm": "10/12/2026",
     "menu": [
         {
-            "codigo": 1,
-            "nome": "Cafe",
-            "preco": 50,
-            "disponive": true
+            "codigo": "1",
+            "nome": "Café",
+            "preco": 80,
+            "disponivel": true
         },
         {
-            "codigo": 2,
+            "codigo": "2",
             "nome": "Capuccino",
-            "preco": 100,
-            "disponive": false
+            "preco": 250,
+            "disponivel": true
         },
         {
-            "codigo": 3,
-            "nome": "Chocolate Quente",
-            "preco": 75,
-            "disponive": true
+            "codigo": "3",
+            "nome": "Sumo de goiaba",
+            "preco": 150,
+            "disponivel": false
         },
         {
-            "codigo": 4,
-            "nome": "Cha",
-            "preco": 50,
-            "disponive": true
+            "codigo": "4",
+            "nome": "Pastel com diabo dentro",
+            "preco": 120,
+            "disponivel": true
+        },
+        {
+            "codigo": "5",
+            "nome": "Pudim de queijo",
+            "preco": 180,
+            "disponivel": true
         }
     ]
 }

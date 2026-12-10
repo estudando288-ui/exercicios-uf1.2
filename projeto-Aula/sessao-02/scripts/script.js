@@ -59,13 +59,7 @@ const semResultados = document.querySelector("#sem-resultados");
 const ajuda = document.querySelector("#ajuda");
 const TEXTO_AJUDA = ajuda.textContent.trim(); // trim() tira espaços (aula 4)
 
-const menu = [
-  { codigo: "1", nome: "Café", preco: 80, disponivel: true },
-  { codigo: "2", nome: "Capuccino", preco: 250, disponivel: true },
-  { codigo: "3", nome: "Sumo de goiaba", preco: 150, disponivel: false },
-  { codigo: "4", nome: "Pastel com diabo dentro", preco: 120, disponivel: true },
-  { codigo: "5", nome: "Pudim de queijo", preco: 180, disponivel: true },
-];
+let menu = [];
 
 // FUNÇÃO (AULA 3) que CRIA elementos (AULA 5): createElement, append, className.
 // O <li> fica fora da página até ser acrescentado com append.
@@ -81,7 +75,8 @@ function criarItemMenu(produto) {
   preco.textContent = `${produto.preco} escudos`;
   item.append(nome, preco);
 
-  if (!produto.disponivel) { // ! = não (AULA 2)
+  if (!produto.disponivel) {
+    // ! = não (AULA 2)
     item.classList.add("esgotado");
     const etiqueta = document.createElement("span");
     etiqueta.className = "etiqueta";
@@ -127,7 +122,8 @@ function desenharMenu() {
     produto.nome.toLowerCase().includes(procura),
   );
 
-  for (const produto of visiveis) { // for...of (AULA 4)
+  for (const produto of visiveis) {
+    // for...of (AULA 4)
     listaMenu.append(criarItemMenu(produto));
   }
 
@@ -213,8 +209,18 @@ function desenharTalao() {
     texto.className = "linha-texto";
     texto.textContent = `${linha.quantidade} x ${linha.nome}: ${linha.preco * linha.quantidade} escudos`;
 
-    const menos = criarBotaoTalao("-", "menos", linha.codigo, `Menos um ${linha.nome}`);
-    const mais = criarBotaoTalao("+", "mais", linha.codigo, `Mais um ${linha.nome}`);
+    const menos = criarBotaoTalao(
+      "-",
+      "menos",
+      linha.codigo,
+      `Menos um ${linha.nome}`,
+    );
+    const mais = criarBotaoTalao(
+      "+",
+      "mais",
+      linha.codigo,
+      `Mais um ${linha.nome}`,
+    );
 
     item.append(texto, menos, mais);
     listaTalao.append(item);
@@ -236,7 +242,12 @@ function pedir(codigo, quantidade) {
   mostrarAviso("");
   const linha = pedido.find((item) => item.codigo === codigo);
   if (linha === undefined) {
-    pedido.push({ codigo: codigo, nome: produto.nome, preco: produto.preco, quantidade: quantidade });
+    pedido.push({
+      codigo: codigo,
+      nome: produto.nome,
+      preco: produto.preco,
+      quantidade: quantidade,
+    });
   } else {
     linha.quantidade += quantidade; // já estava no pedido: soma
   }
@@ -322,28 +333,17 @@ document.addEventListener("keydown", function (evento) {
 pesquisa.addEventListener("input", desenharMenu);
 
 /////////////////////////////////////////////
+async function carregarDados() {
+  const resposta = await fetch("./dados/menu.json");
 
-const dados = fetch("../dados/menu.json").then(
-  (resposta) => {
-    if (resposta.ok) {
-      return resposta.json()
-    }
+  if (resposta.ok) {
+    const dados = await resposta.json();
+    menu = dados.menu;
+
+    console.log("Menu carregado:", menu);
+
+    desenharMenu();
   }
-)
+}
 
-console.log({dados})
-
-const dados = fetch("./dados/menu.json")
-  .then((resposta) => {
-    if (!resposta.ok) {
-      throw new Error("Erro ao carregar o ficheiro JSON");
-    }
-
-    return resposta.json();
-  })
-  .then((dados) => {
-    console.log(dados);
-  })
-  .catch((erro) => {
-    console.error(erro);
-  });
+carregarDados();
