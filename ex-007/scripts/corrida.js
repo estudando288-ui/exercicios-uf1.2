@@ -17,100 +17,88 @@ const inscritos = []; // as inscrições feitas, pela ordem
 let proximoDorsal = 101; // o número do dorsal da próxima inscrição
 
 // Escrevam o vosso código por baixo desta linha
-//Constante com os elementos do formulário
+
 const form = document.querySelector("#inscricao");
-const nome = document.querySelector("#nome");
-const email = document.querySelector("#email");
-const idade = document.querySelector("#idade");
-const percurso = document.querySelector("#percurso");
-const telefone = document.querySelector("#telefone");
-const regulamento = document.querySelector("#regulamento");
+const campoNome = document.querySelector("#nome");
+const campoEmail = document.querySelector("#email");
+const campoIdade = document.querySelector("#idade");
+const campoPercurso = document.querySelector("#percurso");
+const campoTelefone = document.querySelector("#telefone");
+const campoRegulamento = document.querySelector("#regulamento");
 const preco = document.querySelector("#preco");
 const mensagem = document.querySelector("#mensagem");
 const listaInscritos = document.querySelector("#lista-inscritos");
 const semInscritos = document.querySelector("#sem-inscritos");
 
-//array camposValidados
-const camposValidados = [nome, email, idade, percurso, telefone, regulamento];
+//
+const camposValidados = [
+  campoNome,
+  campoEmail,
+  campoIdade,
+  campoPercurso,
+  campoTelefone,
+  campoRegulamento,
+];
 
-//Validar nome
+//
 function validarNome(valor) {
-  //valor = nome.value.trim()
-
   if (valor.trim().length < 3) {
-    return "Escrevam o nome (pelo menos 3 letras)";
+    return "Escrevam o nome (pelo menos 3 letras).";
   }
   return "";
 }
 
-//Validar email
 function validarEmail(valor) {
-  //valor = email.value
   if (valor.trim() === "") {
-    return "O email é obrigatório.";
+    return "Escrevam o e-mail.";
   }
   const arroba = valor.indexOf("@");
-  const ponto = valor.indexOf(".", arroba + 1);
-
-  if (
-    valor.includes(" ") ||
-    arroba < 1 ||
-    ponto === -1 ||
-    ponto < arroba + 2 ||
-    ponto === valor.length - 1
-  ) {
-    return "Escrevam um e-mail como exemplo@exemplos.otustilu.";
+  if (valor.includes(" ") || arroba < 1 || arroba === valor.length - 1) {
+    return "Escrevam um e-mail como exemplo@exemplo.cv.";
   }
   return "";
 }
 
-//Validar idade
 function validarIdade(valor) {
-  valor = Number(valor);
+  const numero = Number(valor);
   if (
-    !Number.isInteger(valor) ||
-    valor < IDADE_MINIMA ||
-    valor > IDADE_MAXIMA
+    !Number.isInteger(numero) ||
+    numero < IDADE_MINIMA ||
+    numero > IDADE_MAXIMA
   ) {
     return "A idade tem de ser um número inteiro de 10 a 80.";
   }
   return "";
 }
 
-//Validar Percurso
-function validarPercurso(percurso, valor) {
-  const idade = validarIdade(valor);
-
-  if (idade !== "") {
-    return idade;
-  }
-
+function validarPercurso(percurso, idade) {
   if (percurso === "") {
     return "Escolham o percurso.";
   }
-
-  if (percurso === "10 km" && Number(valor) < IDADE_MINIMA_10KM) {
+  //
+  if (
+    percurso === "10 km" &&
+    validarIdade(idade) === "" &&
+    Number(idade) < IDADE_MINIMA_10KM
+  ) {
     return "O percurso de 10 km é só a partir dos 16 anos.";
   }
-
   return "";
 }
 
-//Validar Telefone
 function validarTelefone(valor) {
-  const telefone = valor.trim();
-  if (telefone.length !== 7) {
+  const texto = valor.trim();
+  if (texto.length !== 7) {
     return "O telefone tem de ter 7 algarismos.";
   }
-  for (const numero of telefone) {
-    if (numero < "0" || numero > "9") {
+  for (const caracter of texto) {
+    if (caracter < "0" || caracter > "9") {
       return "O telefone só pode ter algarismos.";
     }
   }
   return "";
 }
 
-//Validar Regulamento
 function validarRegulamento(marcado) {
   if (!marcado) {
     return "Para se inscreverem, têm de aceitar o regulamento.";
@@ -118,7 +106,7 @@ function validarRegulamento(marcado) {
   return "";
 }
 
-//Validar Campo
+//
 function validarCampo(campo) {
   let erro = "";
 
@@ -126,50 +114,137 @@ function validarCampo(campo) {
     case "nome":
       erro = validarNome(campo.value);
       break;
-
     case "email":
       erro = validarEmail(campo.value);
       break;
-
     case "idade":
-      erro = validarIdade(Number(campo.value));
+      erro = validarIdade(campo.value);
       break;
-
+    case "percurso":
+      erro = validarPercurso(campo.value, campoIdade.value);
+      break;
     case "telefone":
       erro = validarTelefone(campo.value);
       break;
-
-    case "percurso":
-      erro = validarPercurso(campo.value, Number(idade.value));
-      break;
-
     case "regulamento":
       erro = validarRegulamento(campo.checked);
       break;
   }
 
-  // Encontrar o parágrafo de erro correspondente
-  const mensagemErro = document.querySelector(`#erro-${campo.id}`);
+  document.querySelector(`#erro-${campo.id}`).textContent = erro;
 
-  mensagemErro.textContent = erro;
-
-  // Atualizar o atributo aria-invalid
   if (erro !== "") {
     campo.setAttribute("aria-invalid", "true");
     return false;
-  } else {
-    campo.removeAttribute("aria-invalid");
-    return true;
   }
+  campo.removeAttribute("aria-invalid");
+  return true;
 }
 
-//Escuta de evento
+//
+function calcularPreco(percurso, idade) {
+  const precoBase = PRECOS[percurso];
+  if (Number(idade) < IDADE_MEIO_PRECO) {
+    return precoBase / 2;
+  }
+  return precoBase;
+}
+
+function atualizarPreco() {
+  if (campoPercurso.value === "" || validarIdade(campoIdade.value) !== "") {
+    preco.textContent = "—";
+    return;
+  }
+  preco.textContent = calcularPreco(campoPercurso.value, campoIdade.value);
+}
+
+for (const campo of camposValidados) {
+
+  campo.addEventListener("blur", () => {
+    validarCampo(campo);
+  });
+
+  campo.addEventListener("input", () => {
+    if (campo.getAttribute("aria-invalid") === "true") {
+      validarCampo(campo);
+    }
+  });
+}
+
+//
+campoIdade.addEventListener("input", () => {
+  if (campoPercurso.getAttribute("aria-invalid") === "true") {
+    validarCampo(campoPercurso);
+  }
+  atualizarPreco();
+});
+
+campoPercurso.addEventListener("input", atualizarPreco);
+
+// Oras ki pagina inicia
+atualizarPreco();
+
+// 
+function inscrever() {
+  const inscrito = {
+    dorsal: proximoDorsal,
+    nome: campoNome.value.trim(),
+    email: campoEmail.value.trim(),
+    idade: Number(campoIdade.value),
+    percurso: campoPercurso.value,
+    telefone: campoTelefone.value.trim(),
+    preco: calcularPreco(campoPercurso.value, campoIdade.value),
+  };
+
+  inscritos.push(inscrito);
+  proximoDorsal += 1;
+
+  desenharInscritos();
+  mensagem.textContent = `Inscrição feita! ${inscrito.nome} tem o dorsal ${inscrito.dorsal}.`;
+  form.reset();
+  atualizarPreco();
+}
+
+function desenharInscritos() {
+  listaInscritos.textContent = "";
+
+  for (const inscrito of inscritos) {
+    const item = document.createElement("li");
+
+    const texto = document.createElement("span");
+    texto.textContent = `Dorsal ${inscrito.dorsal}: ${inscrito.nome}, ${inscrito.percurso} (${inscrito.preco} escudos)`;
+
+    const botao = document.createElement("button");
+    botao.type = "button";
+    botao.className = "botao botao-secundario";
+    botao.textContent = "Remover";
+    botao.setAttribute(
+      "aria-label",
+      `Remover a inscrição de ${inscrito.nome}`,
+    );
+    botao.addEventListener("click", () => {
+      const posicao = inscritos.indexOf(inscrito);
+      inscritos.splice(posicao, 1);
+      mensagem.textContent = `A inscrição de ${inscrito.nome} foi removida.`;
+      desenharInscritos();
+    });
+
+    item.append(texto, botao);
+    listaInscritos.append(item);
+  }
+
+  //
+  semInscritos.hidden = inscritos.length > 0;
+}
+
+// manda formulario
 form.addEventListener("submit", (evento) => {
   evento.preventDefault();
   mensagem.textContent = "";
 
   let primeiroErro = null;
 
+//
   for (const campo of camposValidados) {
     const certo = validarCampo(campo);
     if (!certo && primeiroErro === null) {
@@ -179,5 +254,10 @@ form.addEventListener("submit", (evento) => {
 
   if (primeiroErro !== null) {
     primeiroErro.focus();
+    return;
   }
+
+  inscrever();
 });
+
+desenharInscritos();
